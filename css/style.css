@@ -1,0 +1,142 @@
+/* --- 1. General Settings --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --main-color: #00adb5;
+    --text-color: #333d47;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* --- 2. Custom Helper Classes --- */
+.text-main { color: var(--main-color) !important; }
+.bg-main { background-color: var(--main-color) !important; }
+.border-main { border: 6px solid var(--main-color) !important; }
+.border-start-main { border-left: 5px solid var(--main-color) !important; }
+
+.btn-main {
+    background: var(--main-color);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border: none;
+}
+
+.btn-main:hover {
+    background: #007a80;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 173, 181, 0.3);
+}
+
+/* --- 3. Navbar Styling --- */
+.navbar-brand span { color: var(--main-color); }
+.nav-link { 
+    font-weight: 500; 
+    color: var(--text-color) !important; 
+    transition: 0.3s;
+}
+.nav-link.active, .nav-link:hover { color: var(--main-color) !important; }
+
+/* --- 4. Home & Social Media --- */
+.social-media a {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--main-color);
+    border-radius: 50%;
+    color: var(--main-color);
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    transition: 0.4s;
+    text-decoration: none !important;
+}
+
+.social-media a:hover {
+    background: var(--main-color);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px var(--main-color);
+}
+
+/* --- 5. About & Services Cards --- */
+.about-card, .services-card {
+    transition: 0.4s ease;
+}
+
+.about-card:hover, .services-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: var(--main-color);
+    transition: 0.5s;
+}
+
+.services-card:hover .card-border { width: 100%; }
+
+/* --- 6. Portfolio --- */
+.portfolio-box {
+    transition: 0.4s;
+}
+.portfolio-box:hover {
+    border-color: var(--main-color) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* --- 7. Responsive Fixes (التجاوب للموبايل الصغير) --- */
+
+/* للشاشات أقل من 850px (التابلت والموبايل العادي) */
+@media (max-width: 850px) {
+    section { padding: 60px 0; }
+    .home { height: auto !important; padding-top: 120px; }
+    .home-img img { width: 70vw; max-width: 300px; }
+}
+
+/* الحل الجذري لمشكلة الـ 450px وما تحت */
+@media (max-width: 450px) {
+    /* تصغير العناوين لتناسب عرض الشاشة */
+    .display-3 { font-size: 2.5rem !important; }
+    .heading { font-size: 1.8rem !important; }
+    h3 { font-size: 1.3rem !important; }
+    
+    /* ضبط الحشو (Padding) */
+    .container { padding-left: 20px; padding-right: 20px; }
+    
+    /* تعديل الهوم */
+    .home-content p { font-size: 0.95rem; }
+    .home-img img { width: 80vw; border-width: 4px !important; }
+    
+    /* السوشيال ميديا: جعلها في سطرين إذا لزم الأمر لمنع الخروج عن الشاشة */
+    .social-media { flex-wrap: wrap; gap: 10px; }
+    .social-media a { width: 35px; height: 35px; font-size: 0.9rem; }
+    
+    /* الكروت: تقليل الحشو الداخلي */
+    .about-card, .services-card { padding: 1.5rem !important; }
+    
+    /* البورتبوليو: التأكد من أن الصورة تأخذ العرض الكامل */
+    .portfolio-box img { width: 100% !important; margin-bottom: 15px; }
+    
+    /* الفورم: ملء العرض بالكامل */
+    .form-control { font-size: 0.9rem; }
+    .btn-main { width: 100%; } /* زر الإرسال يأخذ العرض كاملاً في الموبايل */
+}
+
+/* --- 8. Footer (Slim Design) --- */
+.footer {
+    padding: 20px 0;
+    background: #fff;
+    font-size: 0.9rem;
+}
